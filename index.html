@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>堀毛 翔斗 | Game Programming Portfolio</title>
-<meta name="description" content="堀毛 翔斗（Horike Hayato）のゲーム制作ポートフォリオ。C++ / DirectX 12の自作エンジンで制作したネオン調ローグライトアクション「たたかうせんしゃ」の遊び・描画技術・今後の課題を紹介します。">
+<meta name="description" content="堀毛 翔斗（Horike Hayato）のゲーム制作ポートフォリオ。DirectX 12の自作エンジンで作った「たたかうせんしゃ」と、個人・チームで作った9作品を紹介します。">
 <meta name="theme-color" content="#080a16">
 <meta property="og:title" content="堀毛 翔斗 | Game Programming Portfolio">
-<meta property="og:description" content="暗い画面に光る線、にじむ光。好きな表現を、シェーダーから自作エンジンでゲームにしました。">
+<meta property="og:description" content="華やかさと遊びやすさを両立させ、何度でも遊びたくなる手ざわりを作る。個人・チームで作った9作品を紹介します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://minawominasai.github.io/portfolio/">
-<meta property="og:image" content="https://minawominasai.github.io/portfolio/assets/media/boss-battle.webp">
+<meta property="og:image" content="https://minawominasai.github.io/portfolio/assets/tank/combat.webp">
 <link rel="canonical" href="https://minawominasai.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a16'/%3E%3Crect x='9' y='9' width='46' height='46' rx='9' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Cpath d='M23 20v24M41 20v24M23 32h18' fill='none' stroke='%23f0479f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261110">
-<script defer src="assets/js/site.js?v=20261110"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261227">
+<script defer src="assets/js/site.js?v=20261227"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -29,11 +29,10 @@
       <span class="brand-name">堀毛 翔斗<small>HORIKE HAYATO</small></span>
     </a>
     <nav class="main-nav" aria-label="メインナビゲーション">
-      <a href="#why">作った理由</a>
-      <a href="#gameplay">ゲーム</a>
-      <a href="#tech">技術</a>
-      <a href="#next">課題と次</a>
-      <a href="#team">チーム制作</a>
+      <a href="#works">作品一覧</a>
+      <a href="#tank">たたかうせんしゃ</a>
+      <a href="#craft">工夫</a>
+      <a href="#resonance">Resonance</a>
       <a href="#about">プロフィール</a>
     </nav>
     <a class="header-github" href="https://github.com/MinaWoMinasai" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -46,493 +45,251 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">HORIKE HAYATO — GAME PROGRAMMING PORTFOLIO</p>
-      <h1 id="hero-title"><span class="neon-text">たたかうせんしゃ</span></h1>
-      <p class="hero-lead">強化を重ねて最深部を目指す、<br>ネオン調のローグライトアクション。</p>
-      <p class="hero-sub">暗い画面に光る線、にじむ光。好きな表現を、<br class="pc">シェーダーから<strong>自作エンジン</strong>でゲームにしました。</p>
-      <ul class="chips" aria-label="制作の概要">
-        <li class="c-cyan">個人制作</li>
-        <li class="c-pink">C++20</li>
-        <li class="c-green">DirectX 12</li>
-        <li class="c-yellow">自作エンジン</li>
+      <p class="kicker">GAME PROGRAMMER</p>
+      <h1 id="hero-title"><span class="neon-text">堀毛 翔斗</span></h1>
+      <p class="hero-lead">華やかさと遊びやすさを両立させ、<br>何度でも遊びたくなる手ざわりを作る。</p>
+      <p class="hero-sub">日本工学院専門学校 ゲームクリエイター科四年制で、<br class="pc">個人とチームで<strong>9作品</strong>を作ってきました。</p>
+      <ul class="chips" aria-label="主に使う技術">
+        <li class="c-cyan">C++</li><li class="c-pink">DirectX 12</li><li class="c-green">HLSL</li><li class="c-yellow">自作エンジン</li>
       </ul>
       <div class="button-row">
-        <a class="btn btn-primary" href="#playthrough">プレイ動画を見る <span aria-hidden="true">▶</span></a>
-        <a class="btn" href="https://github.com/MinaWoMinasai/tatakau-sensha" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="#works">作品一覧を見る <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="#video">プレイ動画 <span aria-hidden="true">▶</span></a>
       </div>
     </div>
     <figure class="hero-media">
-      <p class="media-label c-cyan"><i aria-hidden="true"></i>PLAY CAPTURE / 2026.10</p>
-      <div class="frame c-cyan">
-        <video class="lazy-video" muted loop playsinline poster="assets/media/hero-loop.webp" data-src="assets/media/hero-loop.mp4" aria-label="たたかうせんしゃの戦闘シーン。光る自機が敵とブロックを撃ち合う"></video>
-      </div>
-      <figcaption>実機の録画（2026年10月）。縦に積んだ3Dブロックの間で敵を倒し、通貨を集める。</figcaption>
+      <p class="media-label c-cyan"><i aria-hidden="true"></i>たたかうせんしゃ</p>
+      <div class="frame c-cyan"><video class="lazy-video" muted loop playsinline poster="assets/video/play-loop.webp" data-src="assets/video/play-loop.mp4" aria-label="たたかうせんしゃの戦闘。光る自機が図形の敵の群れと戦う"></video></div>
+      <figcaption>個人制作の最新作。押し寄せる図形の中で4分間を生き延びるシューティング。</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ============ 01 WHY ============ -->
-<section class="section" id="why" aria-labelledby="why-title">
+<!-- ============ 01 WORKS ============ -->
+<section class="section" id="works" aria-labelledby="works-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">01</p>
-      <div><p class="kicker">WHY THIS GAME</p><h2 id="why-title">このゲームを作った理由</h2></div>
-    </header>
-    <div class="why-grid">
-      <div class="why-cards">
-        <article class="card c-pink">
-          <h3>ネオンの光が好き</h3>
-          <p>暗い画面に光る線だけが浮かぶ、ネオンサインのような見た目。</p>
-        </article>
-        <article class="card c-cyan">
-          <h3>光がにじむ表現が好き</h3>
-          <p>ブルームで光がふわっと広がる、あの柔らかさを自分で作りたい。</p>
-        </article>
-        <article class="card card-solid c-green">
-          <p class="card-label">だから</p>
-          <p class="big-line">暗いステージ、光る線、にじむ光。<br>「好きな表現」をそのままゲームに。</p>
-          <p class="muted">光る線が主役の画面を、シェーダーから自作エンジンで作っています。</p>
-        </article>
-      </div>
-      <figure class="why-media">
-        <a class="frame c-pink zoomable" href="assets/media/boss-battle.webp" data-lightbox data-caption="ボス戦。ピンクのネオンで描いた3Dモデルのボスと戦う">
-          <img src="assets/media/boss-battle.webp" width="1600" height="900" loading="lazy" alt="ピンクに光る格子の床の上で、3Dネオンのボスと光る自機が戦う画面">
-        </a>
-        <figcaption>ボス戦。床も壁もボスも、すべて「光る線」で描いています。</figcaption>
-      </figure>
+    <header class="section-head"><p class="section-num">01</p><div><p class="kicker">WORKS</p><h2 id="works-title">作品一覧</h2></div></header>
+    <div class="feature-works">
+      <a class="feature-work c-cyan" href="#tank"><span class="frame c-cyan"><img src="assets/tank/combat.webp" width="1600" height="900" loading="lazy" alt="たたかうせんしゃ：図形の敵の群れの中で、自機がオレンジの弾を扇状に撃つ画面"></span>
+  <span class="work-meta">2026年4月〜制作中<span>個人</span></span><strong>たたかうせんしゃ</strong><span class="work-text">敵を倒して経験値を集め、強化を選びながら、4分後に現れるボスに挑む見下ろし型シューティング。</span><span class="work-role">担当：設計・プログラム全般</span><span class="more">くわしく見る ↓</span></a>
+      <a class="feature-work c-pink" href="#resonance"><span class="frame c-pink"><img src="assets/works/resonance-1.webp" width="1598" height="894" loading="lazy" alt="Resonance：手札のカードと、奥で戦うキャラクターの画面"></span>
+  <span class="work-meta">2026年2月〜6月<span>4か月</span><span>チーム 4人</span></span><strong>Resonance</strong><span class="work-text">場に残ったカードでポーカーの役をそろえ、必殺技を発動するカードバトル。</span><span class="work-role">担当：カードと敵の調整・実装、GPUパーティクル、ポストエフェクト</span><span class="more">くわしく見る ↓</span></a>
+    </div>
+    <h3 class="sub-title">これまでの作品</h3>
+    <div class="work-grid">
+<article class="work c-cyan">
+  <div class="work-media"><a class="frame c-cyan zoomable" href="assets/works/tsunatsuna.webp" data-lightbox data-caption="つなつな：海の中を泳ぎ、赤い攻撃範囲を避けながらボスと戦う画面"><img src="assets/works/tsunatsuna.webp" width="1382" height="781" loading="lazy" alt="つなつな：海の中を泳ぎ、赤い攻撃範囲を避けながらボスと戦う画面"></a></div>
+  <div class="work-body"><p class="work-meta">2026年9月<span>10日間</span><span>チーム 3人</span></p>
+  <h4>つなつな</h4>
+  <dl class="facts"><div><dt>担当</dt><dd>海の制作、ボス戦プログラム</dd></div><div><dt>ジャンル</dt><dd>3Dアクション</dd></div><div><dt>環境</dt><dd>他メンバーの自作エンジン</dd></div></dl></div>
+</article>
+<article class="work c-yellow">
+  <div class="work-media has-sub"><a class="frame c-yellow zoomable" href="assets/works/sekai-2.webp" data-lightbox data-caption="せかいをまわそう：傾いた迷路の中を白い玉が転がる画面"><img src="assets/works/sekai-2.webp" width="1600" height="900" loading="lazy" alt="せかいをまわそう：傾いた迷路の中を白い玉が転がる画面"></a><div class="work-sub"><a class="frame c-yellow zoomable" href="assets/works/sekai-1.webp" data-lightbox data-caption="せかいをまわそう：万華鏡のような模様のタイトル画面"><img src="assets/works/sekai-1.webp" width="1597" height="901" loading="lazy" alt="せかいをまわそう：万華鏡のような模様のタイトル画面"></a></div></div>
+  <div class="work-body"><p class="work-meta">2026年1月<span>1か月</span><span>チーム 3人</span></p>
+  <h4>せかいをまわそう</h4><p class="work-text">画面を回して玉を転がし、ゴールまで運ぶゲーム。回転で目が回ってしまうのが課題だったので、背景と色を控えめにし、プレイヤーを常に画面の中心に置きました。</p>
+  <dl class="facts"><div><dt>担当</dt><dd>プレイヤー、ステージ制作</dd></div><div><dt>ジャンル</dt><dd>2Dアクション</dd></div><div><dt>環境</dt><dd>他メンバーの自作エンジン（DirectX 12）</dd></div></dl></div>
+</article>
+<article class="work c-green">
+  <div class="work-media has-sub"><a class="frame c-green zoomable" href="assets/works/moais-2.webp" data-lightbox data-caption="モアイズ：モアイが大きな結晶に囲まれ、得点が入る画面"><img src="assets/works/moais-2.webp" width="1280" height="720" loading="lazy" alt="モアイズ：モアイが大きな結晶に囲まれ、得点が入る画面"></a><div class="work-sub"><a class="frame c-green zoomable" href="assets/works/moais-1.webp" data-lightbox data-caption="モアイズ：モアイの視線の先に結晶とハートが並ぶ画面"><img src="assets/works/moais-1.webp" width="1280" height="720" loading="lazy" alt="モアイズ：モアイの視線の先に結晶とハートが並ぶ画面"></a></div></div>
+  <div class="work-body"><p class="work-meta">2025年9月<span>10日間</span><span>チーム 4人</span></p>
+  <h4>モアイズ</h4><p class="work-text">モアイの目を開けたまま近づいたり離れたりして、敵を小さく、アイテムを大きくして得点を狙うゲーム。短い期間でも最後まで遊べる形にすることを優先しました。</p>
+  <dl class="facts"><div><dt>担当</dt><dd>BGM、SE、スコア</dd></div><div><dt>ジャンル</dt><dd>3Dアクション</dd></div><div><dt>環境</dt><dd>他メンバーの自作エンジン（DirectX 12）</dd></div></dl></div>
+</article>
+<article class="work c-pink">
+  <div class="work-media"><a class="frame c-pink zoomable" href="assets/works/renbaku.webp" data-lightbox data-caption="連爆：赤い柱の間に緑の足場が並ぶステージの画面"><img src="assets/works/renbaku.webp" width="1600" height="990" loading="lazy" alt="連爆：赤い柱の間に緑の足場が並ぶステージの画面"></a></div>
+  <div class="work-body"><p class="work-meta">2024年12月<span>2か月</span><span>チーム 3人</span></p>
+  <h4>連爆</h4>
+  <dl class="facts"><div><dt>担当</dt><dd>プログラム全般、ステージ制作</dd></div><div><dt>ジャンル</dt><dd>2Dアクション</dd></div><div><dt>環境</dt><dd>学校規定エンジン</dd></div></dl></div>
+</article>
+<article class="work c-yellow">
+  <div class="work-media has-sub"><a class="frame c-yellow zoomable" href="assets/works/bakudanshi-1.webp" data-lightbox data-caption="爆男子：洞窟でボスに向かって爆弾を投げる画面"><img src="assets/works/bakudanshi-1.webp" width="1280" height="720" loading="lazy" alt="爆男子：洞窟でボスに向かって爆弾を投げる画面"></a><div class="work-sub"><a class="frame c-yellow zoomable" href="assets/works/bakudanshi-2.webp" data-lightbox data-caption="爆男子：上から岩が落ちてくる中でボスと戦う画面"><img src="assets/works/bakudanshi-2.webp" width="1280" height="720" loading="lazy" alt="爆男子：上から岩が落ちてくる中でボスと戦う画面"></a></div></div>
+  <div class="work-body"><p class="work-meta">2024年11月<span>1か月</span><span>チーム 3人</span></p>
+  <h4>爆男子</h4><p class="work-text">爆弾を投げてボスを倒すゲーム。持っている間も爆発までの時間が進むので、ぎりぎりまで持つほど当てやすく、危ない。この駆け引きを、テストプレイで調整しました。</p>
+  <dl class="facts"><div><dt>担当</dt><dd>SE、BGM、ゲームデバッグ</dd></div><div><dt>ジャンル</dt><dd>2Dアクション</dd></div><div><dt>環境</dt><dd>学校規定エンジン</dd></div></dl></div>
+</article>
+<article class="work c-cyan">
+  <div class="work-media"><a class="frame c-cyan zoomable" href="assets/works/kakyu.webp" data-lightbox data-caption="下球：白い線で囲まれた迷路と小さな球が見える画面"><img src="assets/works/kakyu.webp" width="1451" height="812" loading="lazy" alt="下球：白い線で囲まれた迷路と小さな球が見える画面"></a></div>
+  <div class="work-body"><p class="work-meta">2024年9月<span>10日間</span><span>チーム 4人</span></p>
+  <h4>下球</h4>
+  <dl class="facts"><div><dt>担当</dt><dd>プログラム全般、ステージ制作</dd></div><div><dt>ジャンル</dt><dd>2Dシミュレーション</dd></div><div><dt>環境</dt><dd>学校規定エンジン</dd></div></dl></div>
+</article>
+<article class="work c-green">
+  <div class="work-media"><a class="frame c-green zoomable" href="assets/works/slime.webp" data-lightbox data-caption="スライム対人類：スライムが弾を撃ち、右側の敵と戦う画面"><img src="assets/works/slime.webp" width="1450" height="815" loading="lazy" alt="スライム対人類：スライムが弾を撃ち、右側の敵と戦う画面"></a></div>
+  <div class="work-body"><p class="work-meta">2024年6月<span>1か月</span><span>個人</span></p>
+  <h4>スライム対人類</h4>
+  <dl class="facts"><div><dt>担当</dt><dd>プログラム全般、リソース</dd></div><div><dt>ジャンル</dt><dd>2Dシューティング</dd></div><div><dt>環境</dt><dd>学校規定エンジン</dd></div></dl></div>
+</article>
     </div>
   </div>
 </section>
 
-<!-- ============ 02 RESULT ============ -->
-<section class="section section-alt" id="result" aria-labelledby="result-title">
+<!-- ============ 02 TANK ============ -->
+<section class="section section-alt" id="tank" aria-labelledby="tank-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">02</p>
-      <div><p class="kicker">CURRENT BUILD</p><h2 id="result-title">1本通して遊べるところまで</h2></div>
-    </header>
-
-    <figure class="digest">
-      <p class="flow-line" aria-label="遊べる範囲">
-        <span class="c-cyan">タイトル</span><b aria-hidden="true">→</b><span class="c-cyan">戦闘</span><b aria-hidden="true">→</b><span class="c-yellow">強化</span><b aria-hidden="true">→</b><span class="c-pink">ボス</span><b aria-hidden="true">→</b><span class="c-green">遠征成功</span>
-      </p>
-      <div class="frame c-green">
-        <video class="lazy-video" muted loop playsinline poster="assets/media/digest.webp" data-src="assets/media/digest.mp4" aria-label="タイトルから戦闘・強化・ボス・クリアまでのダイジェスト"></video>
+    <header class="section-head"><p class="section-num">02</p><div><p class="kicker">PERSONAL PROJECT</p><h2 id="tank-title">たたかうせんしゃ <small>個人制作 / 2026年4月〜制作中</small></h2></div></header>
+    <div class="overview">
+      <a class="frame c-green zoomable" href="assets/tank/title.webp" data-lightbox data-caption="たたかうせんしゃのタイトル画面"><img src="assets/tank/title.webp" width="1597" height="896" loading="lazy" alt="たたかうせんしゃのタイトル画面"></a>
+      <div class="stack">
+        <p>湧き続ける図形の敵を倒し、落ちた経験値で強くなり、4分で現れるボスを倒すとクリア。エンジンからゲームまで、1人で設計・実装しています。</p>
+        <dl class="facts">
+          <div><dt>担当</dt><dd>設計・プログラム全般</dd></div>
+          <div><dt>環境</dt><dd>C++20 / DirectX 12 / 自作エンジン</dd></div>
+          <div><dt>動作</dt><dd>Windows 11</dd></div>
+          <div><dt>操作</dt><dd>キーボードとマウス、ゲームパッド</dd></div>
+        </dl>
+        <a class="btn" href="https://github.com/MinaWoMinasai/tatakau-sensha" target="_blank" rel="noopener noreferrer">ソースコード <span aria-hidden="true">↗</span></a>
       </div>
-      <figcaption>ダイジェスト。1回の遠征を、最初から最後まで通しで遊べます。</figcaption>
-    </figure>
-
-    <h3 class="sub-title">開発初期 <span aria-hidden="true">→</span> 現在</h3>
-    <div class="compare">
-      <figure class="compare-item">
-        <p class="media-label c-muted">開発初期</p>
-        <a class="frame c-muted zoomable" href="assets/media/early-build.webp" data-lightbox data-caption="開発初期の画面">
-          <img src="assets/media/early-build.webp" width="1580" height="893" loading="lazy" alt="開発初期の画面。2Dの平面に図形の敵と緑のブロックが並ぶ">
-        </a>
-        <ul class="dot-list">
-          <li>2Dの平面ステージ</li>
-          <li>画面全体に1段のブルーム</li>
-          <li>経験値で進化するだけの流れ</li>
-        </ul>
-      </figure>
-      <div class="compare-arrow" aria-hidden="true">→</div>
-      <figure class="compare-item">
-        <p class="media-label c-cyan">現在</p>
-        <a class="frame c-cyan zoomable" href="assets/media/combat.webp" data-lightbox data-caption="現在の戦闘画面">
-          <img src="assets/media/combat.webp" width="1594" height="890" loading="lazy" alt="現在の画面。湾曲したCRT風の画面に、縦に積んだ3Dブロックと光る敵が並ぶ">
-        </a>
-        <ul class="dot-list accent">
-          <li>縦に積んだ3Dブロック、CRT風の画面</li>
-          <li>ピラミッド方式のブルーム + 残像</li>
-          <li>ルート選択・強化カード・ボス戦</li>
-        </ul>
-      </figure>
     </div>
 
-    <figure class="playthrough" id="playthrough">
-      <div class="playthrough-head">
-        <div><p class="kicker">FULL PLAYTHROUGH</p><h3>プレイ動画（約5分・音声あり）</h3></div>
-        <p class="muted">タイトルからボス撃破、遠征成功まで編集なしで収録しています。</p>
-      </div>
+    <figure class="playthrough" id="video">
+      <div class="playthrough-head"><h3>プレイ動画（1分50秒・音声あり）</h3><p class="muted">チュートリアルからボス戦、結果の画面まで。</p></div>
       <div class="frame c-pink">
-        <video controls preload="none" playsinline poster="assets/media/playthrough.webp" aria-label="たたかうせんしゃ 通しプレイ動画">
-          <source src="assets/media/playthrough.mp4" type="video/mp4">
-          <a href="assets/media/playthrough.mp4">プレイ動画（MP4）を開く</a>
-        </video>
+        <video controls preload="none" playsinline poster="assets/video/intro.webp" aria-label="たたかうせんしゃ 紹介動画"><source src="assets/video/intro.mp4" type="video/mp4"><a href="assets/video/intro.mp4">プレイ動画（MP4）を開く</a></video>
       </div>
+      <figcaption>2026年12月初めに録画したものです。経験値の見た目などは、その後に変えています。</figcaption>
     </figure>
+
+    <h3 class="sub-title">1回の遊びの流れ</h3>
+    <div class="flow-shots">
+      <figure><p class="media-label c-cyan">敵の群れと戦う</p><a class="frame c-cyan zoomable" href="assets/tank/crowd.webp" data-lightbox data-caption="敵の群れに囲まれて戦う画面"><img src="assets/tank/crowd.webp" width="1600" height="900" loading="lazy" alt="敵の群れに囲まれて戦う画面"></a><figcaption>壁・包囲・大群が、決まった時刻に押し寄せる</figcaption></figure>
+      <figure><p class="media-label c-yellow">3枚から強化を選ぶ</p><a class="frame c-yellow zoomable" href="assets/tank/levelup.webp" data-lightbox data-caption="レベルアップで3枚の強化から1枚を選ぶ画面"><img src="assets/tank/levelup.webp" width="1600" height="900" loading="lazy" alt="レベルアップで3枚の強化から1枚を選ぶ画面"></a><figcaption>主武器・副武器・パークの組み合わせが毎回変わる</figcaption></figure>
+      <figure><p class="media-label c-pink">4分でボスが現れる</p><a class="frame c-pink zoomable" href="assets/tank/boss-intro.webp" data-lightbox data-caption="赤い警告のしま模様と一緒に、ボスの戦車が現れる画面"><img src="assets/tank/boss-intro.webp" width="1600" height="900" loading="lazy" alt="赤い警告のしま模様と一緒に、ボスの戦車が現れる画面"></a><figcaption>警告と一緒に登場。戦う間は、周りの敵の数を半分に減らす</figcaption></figure>
+      <figure><p class="media-label c-green">撃破</p><a class="frame c-green zoomable" href="assets/tank/boss-defeat.webp" data-lightbox data-caption="ボスを倒し、宿敵撃破と金色の文字が出る画面"><img src="assets/tank/boss-defeat.webp" width="1600" height="900" loading="lazy" alt="ボスを倒し、宿敵撃破と金色の文字が出る画面"></a><figcaption>金色の文字と爆発で、倒した瞬間を見せる</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<!-- ============ 03 GAMEPLAY ============ -->
-<section class="section" id="gameplay" aria-labelledby="gameplay-title">
+<!-- ============ 03 CRAFT ============ -->
+<section class="section" id="craft" aria-labelledby="craft-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">03</p>
-      <div><p class="kicker">GAMEPLAY</p><h2 id="gameplay-title">1回のプレイの流れ</h2></div>
-    </header>
+    <header class="section-head"><p class="section-num">03</p><div><p class="kicker">HOW I MADE IT</p><h2 id="craft-title">遊びやすくするための工夫</h2></div></header>
 
-    <ol class="loop-flow" aria-label="1回の遠征の流れ">
-      <li class="c-muted">タイトル</li>
-      <li class="c-muted">チュートリアル</li>
-      <li class="loop-box">
-        <span class="loop-row"><span class="c-cyan">ルートマップ</span><b aria-hidden="true">⇄</b><span class="c-yellow">戦闘・強化・修理</span></span>
-        <small>↻ 地点を選んで、くり返す</small>
-      </li>
-      <li class="c-pink">最終決戦（ボス）</li>
-      <li class="c-green">遠征成功</li>
-    </ol>
-
-    <div class="media-pair">
-      <figure>
-        <p class="media-label c-cyan">戦・宝・改・修理から行き先を選ぶ</p>
-        <a class="frame c-cyan zoomable" href="assets/media/route-map.webp" data-lightbox data-caption="ルートマップ">
-          <img src="assets/media/route-map.webp" width="1594" height="890" loading="lazy" alt="ひし形のノードが線でつながったルートマップ。クリア済みの地点が緑に光る">
-        </a>
-      </figure>
-      <figure>
-        <p class="media-label c-green">戦闘クリア → 次の地点へ</p>
-        <div class="frame c-green">
-          <video class="lazy-video" muted loop playsinline poster="assets/media/route-clear.webp" data-src="assets/media/route-clear.mp4" aria-label="戦闘をクリアしてルートマップに戻り、次の地点を選ぶ様子"></video>
-        </div>
-      </figure>
-    </div>
-
-    <!-- 戦闘 -->
-    <article class="feature" aria-labelledby="combat-title">
-      <h3 class="feature-title" id="combat-title"><span class="c-cyan">戦闘</span>敵とブロックを壊して、通貨を集める</h3>
-      <div class="feature-grid">
-        <div class="frame c-cyan">
-          <video class="lazy-video" muted loop playsinline poster="assets/media/combat-blocks.webp" data-src="assets/media/combat-blocks.mp4" aria-label="3Dブロックを遮蔽物にしながら敵と撃ち合う戦闘"></video>
-        </div>
+    <article class="tech first">
+      <h3 class="tech-title">「酔う」という声から、画面の揺れを直す</h3>
+      <div class="split">
         <div class="stack">
-          <div class="card c-cyan"><h4>目標は2種類</h4><p>敵とブロックを倒す／通貨ボックスを回収する。</p></div>
-          <div class="card c-pink"><h4>3Dブロック</h4><p>縦に積んだブロックが遮蔽物になる。</p></div>
-          <div class="card c-yellow"><h4>通貨</h4><p>強化・修理に使う。</p></div>
+          <p>試遊で「酔う」という声をもらいました。遊んでいる間の揺れを記録すると、爆発のたびに前の揺れが残り、<strong>強さが0に戻らない不具合</strong>が見つかりました。</p>
+          <p>不具合を直し、よく起きる爆発では揺らさないようにしました。揺れの強さは設定でも変えられます。</p>
+        </div>
+        <p class="stat c-cyan"><span>揺れていた時間の割合</span><b>55%<i aria-hidden="true">→</i><em>0.3%</em></b></p>
+      </div>
+    </article>
+
+    <article class="tech">
+      <h3 class="tech-title">理不尽に感じる負け方をなくす</h3>
+      <div class="feature-grid">
+        <figure><a class="frame c-pink zoomable" href="assets/tank/dash-warning.webp" data-lightbox data-caption="ボスの突進の道筋が、赤い線で予告されている画面"><img src="assets/tank/dash-warning.webp" width="1280" height="720" loading="lazy" alt="ボスの突進の道筋が、赤い線で予告されている画面"></a><figcaption>突進の0.8秒前に、通る道筋へ赤い線を出す。</figcaption></figure>
+        <div class="stack">
+          <div class="card c-pink"><h4>一瞬で倒れない</h4><p>1回で受けるダメージは最大HPの20%、1秒では30%まで。囲まれても立て直す時間が残ります。</p></div>
+          <div class="card c-yellow"><h4>攻撃が読める</h4><p>突進は予告してから。誘導弾は通常の弾の半分の速さで、ゆるやかにしか曲がりません。</p></div>
+          <div class="card c-cyan"><h4>欲しい強化が出る</h4><p>主武器の強化が3回続けて出なければ、次は必ず並べます。自動プレイの記録で、出る割合が27%しかないと分かったためです。</p></div>
         </div>
       </div>
     </article>
 
-    <!-- 強化 -->
-    <article class="feature" aria-labelledby="upgrade-title">
-      <h3 class="feature-title" id="upgrade-title"><span class="c-yellow">強化</span>3枚から1枚選んで、ビルドを作る</h3>
+    <article class="tech">
+      <h3 class="tech-title">光っていても、敵が読める画面</h3>
+      <p class="feature-lead">「きれい」より先に「何がどこにいるか分かる」ことを優先しました。</p>
       <div class="media-pair">
-        <figure>
-          <p class="media-label c-yellow">強化を選ぶ</p>
-          <a class="frame c-yellow zoomable" href="assets/media/upgrade-shop.webp" data-lightbox data-caption="強化工房：3枚のカードから1枚を選ぶ">
-            <img src="assets/media/upgrade-shop.webp" width="1594" height="890" loading="lazy" alt="強化工房の画面。貫通・ターゲットペインター・ジャスト回避の3枚のカードが並ぶ">
-          </a>
-        </figure>
-        <figure>
-          <p class="media-label c-pink">強化後の戦闘</p>
-          <div class="frame c-pink">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/upgrade-combat.webp" data-src="assets/media/upgrade-combat.mp4" aria-label="強化を重ねた後の戦闘。弾が貫通し、壁で跳ね返る"></video>
-          </div>
-        </figure>
+        <figure><p class="media-label c-muted">以前</p><a class="frame c-muted zoomable" href="assets/tank/glow-before.webp" data-lightbox data-caption="光が重なって白い塊になり、敵の形が見えない画面"><img src="assets/tank/glow-before.webp" width="560" height="314" loading="lazy" alt="光が重なって白い塊になり、敵の形が見えない画面"></a><figcaption>光が重なって白い塊になり、敵が読めない</figcaption></figure>
+        <figure><p class="media-label c-cyan">改善後</p><a class="frame c-cyan zoomable" href="assets/tank/glow-after.webp" data-lightbox data-caption="敵が密集していても、1体ずつ形と色が見える画面"><img src="assets/tank/glow-after.webp" width="1600" height="900" loading="lazy" alt="敵が密集していても、1体ずつ形と色が見える画面"></a><figcaption>密集しても、1体ずつ形と色が読める</figcaption></figure>
       </div>
-      <ul class="perk-grid" aria-label="強化の例">
-        <li class="card c-cyan"><h4>貫通</h4><p>敵を貫いて奥にも当たる</p></li>
-        <li class="card c-pink"><h4>壁反射</h4><p>壁で弾が跳ね返る</p></li>
-        <li class="card c-yellow"><h4>過負荷</h4><p>ダッシュ後に連射が速く</p></li>
-        <li class="card c-green"><h4>精密ドローン</h4><p>ドローンの狙いが正確に</p></li>
-      </ul>
+      <p class="takeaway">明るい所を5段階に縮小し、拡大しながら足し合わせるブルームを実装。敵は光る輪郭と暗い中身、自分の弾は細い針の形にして、目立ち方を分けました。</p>
     </article>
 
-    <!-- ボス -->
-    <article class="feature" aria-labelledby="boss-title">
-      <h3 class="feature-title" id="boss-title"><span class="c-pink">ボス戦</span>2段階の攻撃パターン</h3>
-      <p class="feature-lead">予告線を見て避け、攻撃の後のスキに床のコアを攻撃する——というリズムで組んでいます。</p>
-      <div class="media-pair">
-        <figure>
-          <p class="media-label c-pink">第1段階：降下突撃・奥行き弾幕</p>
-          <div class="frame c-pink">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-phase1.webp" data-src="assets/media/boss-phase1.mp4" aria-label="ボス第1段階。ボスが降下して突撃し、奥から弾幕を撃つ"></video>
-          </div>
-        </figure>
-        <figure>
-          <p class="media-label c-yellow">第2段階：床接続ビーム → 撃破</p>
-          <div class="frame c-yellow">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-phase2.webp" data-src="assets/media/boss-phase2.mp4" aria-label="ボス第2段階。床とつながるビームを避けて撃破する"></video>
-          </div>
-        </figure>
-      </div>
-    </article>
-
-    <!-- 演出 -->
-    <article class="feature" aria-labelledby="camera-title">
-      <h3 class="feature-title" id="camera-title"><span class="c-green">演出</span>登場と撃破のカメラワーク</h3>
-      <div class="media-pair">
-        <figure>
-          <p class="media-label c-cyan">登場：寄り → 引きで戦闘へ</p>
-          <div class="frame c-cyan">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-intro.webp" data-src="assets/media/boss-intro.mp4" aria-label="ボス登場演出。黒帯が入り、カメラがボスに寄ってから引く"></video>
-          </div>
-          <figcaption>黒帯 + 寄りのカメラ → 通常距離で戦闘（両者が入るよう自動で引く）</figcaption>
-        </figure>
-        <figure>
-          <p class="media-label c-pink">撃破：寄り → 連続爆発 → タイトル</p>
-          <div class="frame c-pink">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-defeat.webp" data-src="assets/media/boss-defeat.mp4" aria-label="ボス撃破演出。カメラが寄って連続爆発が起こる"></video>
-          </div>
-          <figcaption>寄り + 連続爆発、最後に大爆発でタイトルへ。</figcaption>
-        </figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ 04 TECH ============ -->
-<section class="section section-alt" id="tech" aria-labelledby="tech-title">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">04</p>
-      <div><p class="kicker">BEHIND THE SCREEN</p><h2 id="tech-title">光る画面を支える技術</h2></div>
-    </header>
-    <nav class="tech-index" aria-label="技術の目次">
-      <a class="c-cyan" href="#bloom"><b>①</b>ピラミッド方式のブルーム</a>
-      <a class="c-pink" href="#phosphor"><b>②</b>残像とCRT風の画面</a>
-      <a class="c-green" href="#neon3d"><b>③</b>ボスの3Dネオン表現</a>
-      <a class="c-yellow" href="#others"><b>＋</b>その他の実装・ツール</a>
-    </nav>
-
-    <!-- ① Bloom -->
-    <article class="tech" id="bloom" aria-labelledby="bloom-title">
-      <h3 class="tech-title"><span class="tech-no c-cyan">①</span><span id="bloom-title">ピラミッド方式のブルーム</span></h3>
-      <ol class="steps">
-        <li class="c-cyan">明るい所を抽出</li>
-        <li class="c-cyan">縮小を何段も<small>1/2 → 1/4 → … 1/32</small></li>
-        <li class="c-pink">拡大しながら足し合わせる</li>
-        <li class="c-green">元の画面に合成</li>
-      </ol>
-      <div class="media-pair">
-        <figure>
-          <p class="media-label c-muted">ブルーム OFF</p>
-          <a class="frame c-muted zoomable" href="assets/media/bloom-off.webp" data-lightbox data-caption="ブルーム OFF">
-            <img src="assets/media/bloom-off.webp" width="1600" height="900" loading="lazy" alt="ブルームなしの戦闘画面。線はくっきりしているが光のにじみがない">
-          </a>
-        </figure>
-        <figure>
-          <p class="media-label c-cyan">ブルーム ON</p>
-          <a class="frame c-cyan zoomable" href="assets/media/combat-now.webp" data-lightbox data-caption="ブルーム ON">
-            <img src="assets/media/combat-now.webp" width="1600" height="900" loading="lazy" alt="ブルームありの戦闘画面。光る線のまわりに柔らかいにじみが広がる">
-          </a>
-        </figure>
-      </div>
-      <p class="callout c-cyan"><span>前回</span>1回ぼかして加算 <b aria-hidden="true">→</b> <span>今回</span>段階的に重ねて、柔らかく広がる光に</p>
-
-      <h4 class="sub-title small">ピラミッドの各段が作る光</h4>
-      <a class="frame c-cyan zoomable wide" href="assets/media/bloom-pyramid.webp" data-lightbox data-caption="ピラミッドの各段を取り出した比較">
-        <img src="assets/media/bloom-pyramid.webp" width="1600" height="450" loading="lazy" alt="ブルームのピラミッドを1段ずつ取り出した8枚の比較画像。段が粗くなるほどにじみが大きく広がる">
-      </a>
-      <div class="three-col">
-        <div class="card c-cyan"><h4>細かい段（1/2・1/4）</h4><p>線のすぐそばの、細く鋭いにじみ。</p></div>
-        <div class="card c-pink"><h4>粗い段（1/16・1/32）</h4><p>画面に広がる、大きく柔らかいにじみ。</p></div>
-        <div class="card c-green"><h4>ゲーム中に切り替え</h4><p><kbd>B</kbd> で表示を切替、<kbd>V</kbd> で一時停止して同じ瞬間を見比べられます。</p></div>
-      </div>
-      <p class="takeaway">全部を足すことで、<strong>芯のくっきりした光</strong>と<strong>広いにじみ</strong>を両立。</p>
-    </article>
-
-    <!-- ② Phosphor -->
-    <article class="tech" id="phosphor" aria-labelledby="phosphor-title">
-      <h3 class="tech-title"><span class="tech-no c-pink">②</span><span id="phosphor-title">残像（Phosphor）とCRT風の画面</span></h3>
-      <div class="feature-grid reverse">
-        <div class="frame c-pink">
-          <video class="lazy-video" muted loop playsinline poster="assets/media/phosphor.webp" data-src="assets/media/phosphor.mp4" aria-label="チュートリアル画面。ダッシュや弾の光が尾を引く"></video>
-        </div>
-        <div>
-          <ol class="cycle" aria-label="残像の処理">
-            <li class="c-muted">前のフレーム（履歴）</li>
-            <li class="c-cyan">少し暗くする</li>
-            <li class="c-pink">今のフレームと合成</li>
-            <li class="c-green">次の履歴として保存</li>
-          </ol>
-          <p class="cycle-note"><span class="c-yellow">↻ 毎フレームくり返す</span> → 光が尾を引く</p>
-          <p>ダッシュや弾の光が尾を引くように見えます。最後にUIも含めた画面全体へ湾曲・走査線をかけて、ブラウン管風に仕上げています。</p>
+    <article class="tech">
+      <h3 class="tech-title">遊びながら調整し、記録で確かめる</h3>
+      <div class="panels">
+        <figure><p class="media-label c-green">調整パネル</p><a class="frame c-green zoomable natural" href="assets/tank/panel-tuning.webp" data-lightbox data-caption="敵の数や光り方をスライダーで変える調整パネル"><img src="assets/tank/panel-tuning.webp" width="622" height="541" loading="lazy" alt="敵の数や光り方をスライダーで変える調整パネル"></a></figure>
+        <figure><p class="media-label c-green">機体の表</p><a class="frame c-green zoomable natural" href="assets/tank/panel-heroes.webp" data-lightbox data-caption="機体のHP・速さ・主武器を並べて変える表"><img src="assets/tank/panel-heroes.webp" width="622" height="574" loading="lazy" alt="機体のHP・速さ・主武器を並べて変える表"></a></figure>
+        <div class="stack">
+          <p>数値はすべて設定ファイル（JSON）に置き、ゲームを止めずにパネルで変えられます。ビルドし直さずに「変える → 遊ぶ」をくり返せます。</p>
+          <p>値を決めるときは、人が遊んだ記録と、自動プレイを10回ずつ走らせた結果を比べます。ボスを倒せない一番の理由が、HPの多さではなく<strong>まわりの敵が弾を止めていたこと</strong>だと分かったのも、この記録からです。</p>
         </div>
       </div>
     </article>
 
-    <!-- ③ 3D neon -->
-    <article class="tech" id="neon3d" aria-labelledby="neon3d-title">
-      <h3 class="tech-title"><span class="tech-no c-green">③</span><span id="neon3d-title">ボスの3Dネオン表現</span></h3>
-      <p class="feature-lead">普通の3Dモデルを、暗い本体と光る線だけで描いています。</p>
-      <div class="neon3d">
-        <ol class="pipeline">
-          <li class="c-cyan"><b>01</b>スキニング（骨でモデルを動かす）</li>
-          <li class="c-muted"><b>02</b>本体を暗く描く</li>
-          <li class="c-pink"><b>03</b>ステンシルで外側だけに輪郭線</li>
-          <li class="c-pink"><b>04</b>テクスチャの境目から内部の線</li>
-          <li class="c-yellow"><b>05</b>HDRで光らせて → ブルーム</li>
-          <li class="pipeline-note">ここまでは、どのモデルでも使い回せる</li>
-        </ol>
-        <figure>
-          <p class="media-label c-cyan">待機 → 攻撃 → 回転</p>
-          <div class="frame c-cyan tall">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-3d-motion.webp" data-src="assets/media/boss-3d-motion.mp4" aria-label="ネオンで描いた3Dモデルが待機・攻撃・回転のモーションをする"></video>
-          </div>
-        </figure>
-        <figure>
-          <p class="media-label c-pink">撃破時のディゾルブ</p>
-          <div class="frame c-pink tall">
-            <video class="lazy-video" muted loop playsinline poster="assets/media/boss-dissolve.webp" data-src="assets/media/boss-dissolve.mp4" aria-label="ネオンの3Dモデルがノイズで溶けるように消える"></video>
-          </div>
-        </figure>
-      </div>
-
-      <div class="limit">
-        <h4 class="sub-title small">汎用化の限界 ― 細部はまだ人の手</h4>
-        <div class="feature-grid">
-          <figure>
-            <a class="frame c-yellow zoomable" href="assets/media/line-compare.webp" data-lightbox data-caption="左：自動だけ／右：手で調整した後">
-              <img src="assets/media/line-compare.webp" width="1040" height="420" loading="lazy" alt="左は自動で線を拾った顔で、髪の模様まで線になっている。右は手で調整した後で、顔の線が読みやすい">
-            </a>
-            <figcaption><span class="c-muted-text">左：自動だけ</span>／<span class="c-yellow-text">右：手で調整した後</span>。自動だと髪のハイライトや模様まで線になり、顔の線が埋もれる。</figcaption>
-          </figure>
-          <div class="card c-yellow">
-            <h4>モデルごとに手で調整している所</h4>
-            <ul class="dot-list">
-              <li>材質ごとの線の強さ・しきい値（顔は強く、肌や服は弱く）</li>
-              <li>前髪などの専用の線マスク（PNG）</li>
-              <li>半透明の目のパーツの切り抜き</li>
-              <li>ボスとしての大きさ・浮き方・向き</li>
-              <li>アニメーション（骨の回転を手で指定）</li>
-            </ul>
-            <p class="next-goal"><span>次の目標</span>手作業の部分を減らし、新しいモデルを入れてもすぐ使える形に。</p>
-          </div>
+    <article class="tech">
+      <h3 class="tech-title">待たせない起動</h3>
+      <div class="split">
+        <div class="stack"><p>起動の処理を区間ごとに計測し、時間のかかる所から直しました。コンパイル済みのシェーダーと生成したテクスチャをディスクに保存して使い回し、ファイルの読み込みは別のスレッドで並行して進めます。</p>
+        <p class="note">2026年9月に同じPCで各1回測定。改善後は、保存したデータがある状態です。</p></div>
+        <div class="stats">
+          <p class="stat c-green"><span>タイトルが出るまで</span><b>12.08秒<i aria-hidden="true">→</i><em>1.90秒</em></b></p>
+          <p class="stat c-green"><span>開始から遊べるまで</span><b>12.00秒<i aria-hidden="true">→</i><em>2.23秒</em></b></p>
         </div>
       </div>
     </article>
 
-    <!-- others -->
-    <article class="tech" id="others" aria-labelledby="others-title">
-      <h3 class="tech-title"><span class="tech-no c-yellow">＋</span><span id="others-title">その他の実装</span></h3>
-      <ul class="impl-grid">
-        <li class="card c-cyan"><h4>GPUパーティクル</h4><p>コンピュートシェーダで更新、ExecuteIndirectで描画。</p></li>
-        <li class="card c-pink"><h4>スキニング + アウトライン</h4><p>ボスのアニメーション、ステンシルで輪郭を描く。</p></li>
-        <li class="card c-green"><h4>ディゾルブ</h4><p>ノイズで溶けるように消える。</p></li>
-        <li class="card c-yellow"><h4>シャドウマップ / PBR</h4><p>影と物理ベースのライティング。</p></li>
-        <li class="card c-cyan"><h4>FFT 海洋シミュレーション</h4><p>コンピュートシェーダで波の高さを計算。</p></li>
-        <li class="card c-pink"><h4>SSAO / SSR</h4><p>画面の深度・法線から陰影と反射を計算。</p></li>
-      </ul>
-      <p class="note">※ エンジン側で実装済みの機能（本編で使っていないものを含む）</p>
-
-      <div class="feature-grid tools">
-        <a class="frame c-green zoomable" href="assets/media/tuning-tool.webp" data-lightbox data-caption="ImGuiによる調整ツール">
-          <img src="assets/media/tuning-tool.webp" width="960" height="540" loading="lazy" alt="ImGuiの調整ウィンドウ。スライダーやチェックボックスで描画やゲームの値を変更できる">
-        </a>
-        <div class="card c-green">
-          <h4>遊んで、変えて、すぐに確かめる</h4>
-          <p>武器・発光・敵・HUDなどの値をImGuiでその場で変更し、JSONへ保存・読み込み。調整のたびにコードを書き換えて再ビルドする手間を減らしています。</p>
-          <ul class="chips small"><li class="c-green">ImGui</li><li class="c-green">JSON</li><li class="c-green">ホットチューニング</li></ul>
+    <article class="tech">
+      <h3 class="tech-title">読みやすく、直しやすいコード</h3>
+      <div class="feature-grid">
+        <figure><a class="frame c-cyan zoomable natural" href="assets/tank/class-cinematic.webp" data-lightbox data-caption="ボスの演出のクラス図。演出の段階を1つずつのクラスに分けている"><img src="assets/tank/class-cinematic.webp" width="2235" height="1384" loading="lazy" alt="ボスの演出のクラス図。演出の段階を1つずつのクラスに分けている"></a><figcaption>ボスの演出のクラス図（State パターン）</figcaption></figure>
+        <div class="stack">
+          <div class="card c-cyan"><h4>段階ごとに1クラス</h4><p>登場・戦い・撃破など、演出の段階を1つずつのクラスに分けました。段階を足しても、ほかの段階に手を入れずに済みます。</p></div>
+          <div class="card c-green"><h4>役割で分ける</h4><p>大きくなったクラスは、授業のコードレビューの指摘をもとに、体力・操作・見た目などの役割ごとに分けています。</p></div>
+          <div class="card c-yellow"><h4>毎回、自動で確かめる</h4><p>画面を出さずに最後まで自動で遊ばせ、作り替えても壊れていないことを確認します。GitHub Actions で3つの構成のビルドも走らせています。</p></div>
         </div>
       </div>
     </article>
-  </div>
-</section>
 
-<!-- ============ 05 NEXT ============ -->
-<section class="section" id="next" aria-labelledby="next-title">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">05</p>
-      <div><p class="kicker">WHAT'S NEXT</p><h2 id="next-title">見えてきた課題と、次にやること</h2></div>
-    </header>
-    <p class="section-lead">遊べる形にはなりました。ゲームとしても技術としても、まだ足りないところを4つ挙げて、次の一手を決めています。</p>
+    <article class="tech">
+      <h3 class="tech-title">描画の研究：3Dモデルを光る線で描く</h3>
+      <div class="line3d">
+        <div class="frame c-pink tall"><video class="lazy-video" muted loop playsinline poster="assets/video/line3d-motion.webp" data-src="assets/video/line3d-motion.mp4" aria-label="光る線だけで描いた3Dモデルが動く様子"></video></div>
+        <div class="frame c-pink tall"><video class="lazy-video" muted loop playsinline poster="assets/video/line3d-dissolve.webp" data-src="assets/video/line3d-dissolve.mp4" aria-label="光る線の3Dモデルが溶けるように消える様子"></video></div>
+        <div class="stack">
+          <p>骨で動く3Dモデルを、ステンシルで外側だけに引いた輪郭線と、テクスチャの境目から拾った線で描いています。顔や服の細かい線は、専用のマスクで調整しました。</p>
+          <a class="frame c-pink zoomable natural" href="assets/tank/line3d.webp" data-lightbox data-caption="線の調整前と調整後の顔、全身、消える途中を並べた画像"><img src="assets/tank/line3d.webp" width="1600" height="440" loading="lazy" alt="線の調整前と調整後の顔、全身、消える途中を並べた画像"></a>
+          <p class="note">今のゲームの中では使っていない、エンジン側の実装です。</p>
+        </div>
+      </div>
+    </article>
 
-    <div class="issue-grid">
-      <article class="issue c-pink">
-        <p class="issue-no">①</p>
-        <h3>後半が単調になる</h3>
-        <p class="issue-now">部屋の形はテンプレートから選ぶだけで、敵の配置・出方も毎回同じ。2回目以降は展開が読めてしまう。</p>
-        <ul class="dot-list">
-          <li>部屋と敵の組み合わせを自動で作る</li>
-          <li>床や壁のギミックを追加</li>
-          <li>強い敵（エリート）の組み合わせを増やす</li>
-        </ul>
-        <p class="issue-goal">「ローグライトなのに毎回同じ」をなくす</p>
-      </article>
-      <article class="issue c-yellow">
-        <p class="issue-no">②</p>
-        <h3>画面の主張が強すぎる</h3>
-        <a class="frame c-yellow zoomable issue-img" href="assets/media/damage.webp" data-lightbox data-caption="被弾時の画面。今は赤文字の「ダメージ」だけ">
-          <img src="assets/media/damage.webp" width="1600" height="900" loading="lazy" alt="被弾時の画面。光る要素が多く、HPバーやダメージ表示が目立たない">
-        </a>
-        <p class="issue-now">すべてが光るので、HPバーやHUDが埋もれる。ダメージを受けたかが分かりにくい。</p>
-        <ul class="dot-list">
-          <li>光らせるものに優先順位をつける</li>
-          <li>被弾時に画面の縁を赤く、自機を点滅</li>
-          <li>HUDを整理して大事な数字だけ見せる</li>
-        </ul>
-        <p class="issue-goal">「きれい」と「分かりやすい」を両立させる</p>
-      </article>
-      <article class="issue c-cyan">
-        <p class="issue-no">③</p>
-        <h3>3Dの表現力が弱い</h3>
-        <p class="issue-now">今ある3Dはネオンの線画だけ。リアル / アニメ調の3Dに必要な機能はまだ入っていない。</p>
-        <ul class="todo-tags" aria-label="未実装の機能">
-          <li>レイトレーシング<small>影・反射・GI</small></li>
-          <li>流体<small>煙・水・炎</small></li>
-          <li>DLSS / アップスケール<small>高解像度を軽く</small></li>
-          <li>リアル / アニメ調<small>PBR・トゥーン</small></li>
-        </ul>
-        <p class="issue-goal">このゲームと並行して、3D表現を見せるゲームか技術デモを作る</p>
-      </article>
-      <article class="issue c-green">
-        <p class="issue-no">④</p>
-        <h3>エンジンを人が使えない</h3>
-        <p class="issue-now">自分以外が使ったことがなく、ゲームの中身は全部C++で書く。外から触れるのはJSONの数値調整だけ。</p>
-        <ul class="dot-list">
-          <li>機能を部品として組み合わせられる形に</li>
-          <li>配置や設定をエディタ上で編集</li>
-          <li>実際に誰かに使ってもらい、意見をもらう</li>
-        </ul>
-        <p class="issue-goal">「自分専用の道具」から「人が使えるエンジン」へ</p>
-      </article>
+    <h3 class="sub-title">次に取り組むこと</h3>
+    <div class="three-col">
+      <div class="card c-cyan"><h4>ゲームに慣れていない人にも</h4><p>ふだんゲームを遊ばない人にも遊んでもらい、迷う所を1つずつ直します。</p></div>
+      <div class="card c-yellow"><h4>プログラムを書かずに増やす</h4><p>時間割や強化も表で編集できるようにして、すぐ試せる場を充実させます。</p></div>
+      <div class="card c-green"><h4>機体ごとの個性</h4><p>「戦車ごとに個性がほしい」という声に応えて、特徴の違う機体を加えます。</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 06 TEAM ============ -->
-<section class="section section-alt" id="team" aria-labelledby="team-title">
+<!-- ============ 04 RESONANCE ============ -->
+<section class="section section-alt" id="resonance" aria-labelledby="resonance-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">06</p>
-      <div><p class="kicker">TEAM PROJECT</p><h2 id="team-title">Resonance <small>チーム制作 / 4人</small></h2></div>
-    </header>
+    <header class="section-head"><p class="section-num">04</p><div><p class="kicker">TEAM PROJECT</p><h2 id="resonance-title">Resonance <small>チーム制作 4人 / 2026年2月〜6月</small></h2></div></header>
     <div class="feature-grid">
       <div class="media-stack">
-        <a class="frame c-pink zoomable" href="assets/images/resonance-cards.webp" data-lightbox data-caption="Resonance：カード選択と戦闘演出">
-          <img src="assets/images/resonance-cards.webp" width="1598" height="894" loading="lazy" alt="手前にカードの手札が並び、奥のフィールドでキャラクターが戦うResonanceの画面">
-        </a>
-        <a class="frame c-yellow zoomable" href="assets/images/resonance-effects.webp" data-lightbox data-caption="Resonance：攻撃エフェクト（担当）">
-          <img src="assets/images/resonance-effects.webp" width="1598" height="894" loading="lazy" alt="Resonanceの戦闘フィールドで炎のエフェクトを表示した場面">
-        </a>
+        <a class="frame c-pink zoomable" href="assets/works/resonance-1.webp" data-lightbox data-caption="Resonance：役がそろい、手札のカードが光る画面"><img src="assets/works/resonance-1.webp" width="1598" height="894" loading="lazy" alt="Resonance：役がそろい、手札のカードが光る画面"></a>
+        <a class="frame c-yellow zoomable" href="assets/works/resonance-2.webp" data-lightbox data-caption="Resonance：炎の攻撃と、カードの効果の説明が出ている画面"><img src="assets/works/resonance-2.webp" width="1598" height="894" loading="lazy" alt="Resonance：炎の攻撃と、カードの効果の説明が出ている画面"></a>
       </div>
       <div class="stack">
-        <p>カードで戦い、場に残ったカードでポーカーの役をそろえるカードバトル。チームの中で、<strong>GPUパーティクル</strong>と<strong>ポストエフェクト</strong>を担当しました。</p>
-        <div class="card c-pink"><h4>担当</h4><p>GPUパーティクル・ポストエフェクト</p></div>
-        <div class="card c-cyan"><h4>環境</h4><p>自作エンジン / DirectX 12</p></div>
-        <p class="note">ゲーム全体はチーム制作です。画像は担当した演出に関連する場面です。</p>
+        <p>手札から攻撃や防御のカードを選んで戦うカードバトル。使ったカードは場に残り、ポーカーの役をそろえると必殺技を発動できます。</p>
+        <div class="card c-pink"><h4>カードと敵の調整・実装</h4><p>カードと敵について、調整と実装を担当しました。</p></div>
+        <div class="card c-yellow"><h4>役がそろった瞬間の演出</h4><p>役がそろうとカードが光り、粒子が舞います。戦闘を分かりやすく、迫力のあるものにするための演出です。</p></div>
+        <div class="card c-cyan"><h4>3Dモデルを飛ばすGPUパーティクル</h4><p>平らな画像では破片の立体感が出ないため、OBJモデルを粒子にできるようにしました。更新と生存判定を Compute Shader で行い、生きている粒子だけを描きます。</p></div>
       </div>
     </div>
+    <div class="table-wrap"><table class="measure"><caption>粒子の数と、ゲーム全体の平均フレーム時間</caption>
+      <tr><th scope="col">粒子の数</th><th scope="col">1,000体</th><th scope="col">10,000体</th><th scope="col">100,000体</th></tr>
+      <tr><th scope="row">フレーム時間</th><td>16.668ms</td><td>16.666ms</td><td>28.822ms</td></tr></table></div>
   </div>
 </section>
 
-<!-- ============ 07 ABOUT ============ -->
+<!-- ============ 05 ABOUT ============ -->
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-num">07</p>
-      <div><p class="kicker">ABOUT</p><h2 id="about-title">プロフィール</h2></div>
-    </header>
+    <header class="section-head"><p class="section-num">05</p><div><p class="kicker">ABOUT</p><h2 id="about-title">プロフィール</h2></div></header>
     <div class="about card c-cyan">
       <div class="about-mark" aria-hidden="true">H</div>
       <div>
         <h3>堀毛 翔斗 <small>ホリケ ハヤト / Horike Hayato</small></h3>
-        <p>C++ / DirectX 12を中心に、個人制作とチーム制作に取り組んでいます。好きな表現をシェーダーから自分で作り、それをゲームの中で「遊べる」形にするところまでを大切にしています。</p>
+        <p>ゲームの気持ちよさは、演出の華やかさと、ちょうどいい難しさや遊びやすさが釣り合って生まれると考えています。実際に遊んでもらい、声と記録をもとに直すところまでを大切にしています。</p>
         <dl class="about-facts">
-          <div><dt>制作分野</dt><dd>ゲームプログラミング / 描画 / ツール</dd></div>
-          <div><dt>使用技術</dt><dd>C++ / DirectX 12 / HLSL / ImGui / Git</dd></div>
+          <div><dt>志望</dt><dd>ゲームプログラマー</dd></div>
+          <div><dt>学校</dt><dd>日本工学院専門学校 ゲームクリエイター科四年制</dd></div>
+          <div><dt>使用技術</dt><dd>C / C++ / DirectX 12 / HLSL / ImGui / Git</dd></div>
           <div><dt>GitHub</dt><dd><a href="https://github.com/MinaWoMinasai" target="_blank" rel="noopener noreferrer">MinaWoMinasai ↗</a></dd></div>
         </dl>
       </div>
@@ -545,7 +302,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 Horike Hayato <span>GAME PROGRAMMING PORTFOLIO</span></p>
-    <p class="credit">使用3Dモデル：VRoid Project / AvatarSample_B（描画・状態連携・本編への組み込みを紹介しています）</p>
+    <p class="credit">使用3Dモデル：VRoid Project / AvatarSample_B（描画の研究の紹介に使っています）</p>
     <a href="#top">先頭へ ↑</a>
   </div>
 </footer>
